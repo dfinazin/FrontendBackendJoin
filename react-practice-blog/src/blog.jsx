@@ -41,6 +41,16 @@ export const Blog = () => {
         );
     }, [dispatch]);
 
+    useLayoutEffect(() => {
+        fetch('/api/posts/?', {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then((res) => res.json())
+            .then(console.log);
+    }, []);
+
     return (
         <AppColumn>
             <Header />
