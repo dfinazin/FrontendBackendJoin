@@ -1,0 +1,13 @@
+Инициализация простого проекта без уточняющих вопросов:
+npm init -y
+Установка базовых пакетов:
+npm i express cookie-parser mongoose jsonwebtoken bcrypt validator nodemon
+Базовый код app.js (подключение к базе и запуск сервера)
+Папки constants, controllers, middlewares, models
+Заготовки controllers с перечнем требуемых контроллеров
+Модели User, Post, Comment
+Контроллер user /register
+Добавили расширение thunder client для проверки запросов
+Контроллер user /login
+Остальные контроллеры user
+Контроллеры Post
