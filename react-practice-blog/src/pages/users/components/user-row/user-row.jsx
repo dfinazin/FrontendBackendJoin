@@ -3,8 +3,8 @@ import { Icon } from '../../../../components/';
 import { TableRow } from '../table-row/table-row';
 import styled from 'styled-components';
 import { useState } from 'react';
-import { useServerRequest } from '../../../../hooks';
 import { PROP_TYPE } from '../../../../constants';
+import { request } from '../../../../utils/request';
 
 const UserRowContainer = ({
     className,
@@ -17,14 +17,15 @@ const UserRowContainer = ({
 }) => {
     const [initialRoleId, setInitialRoleId] = useState(userRoleId);
     const [selectedRoleId, setSelectedRoleId] = useState(userRoleId);
-    const requestServer = useServerRequest();
     const onRoleChange = ({ target }) => {
         setSelectedRoleId(Number(target.value));
     };
     const onRoleSave = (userId, newUserRoleId) => {
-        requestServer('updateUserRole', userId, newUserRoleId).then(() => {
-            setInitialRoleId(newUserRoleId);
-        });
+        request(`/api/users/${userId}`, 'PATCH', { roleId: newUserRoleId }).then(
+            () => {
+                setInitialRoleId(newUserRoleId);
+            },
+        );
     };
     const isSaveButtonDisabled = selectedRoleId === initialRoleId;
 
