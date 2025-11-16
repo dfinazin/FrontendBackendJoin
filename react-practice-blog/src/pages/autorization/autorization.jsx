@@ -2,7 +2,6 @@ import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { server } from '../../bff';
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { AuthFormError, Input, Button, H2 } from '../../components';
@@ -11,6 +10,7 @@ import { setUser } from '../../actions';
 import styled from 'styled-components';
 import { selectUserRole } from '../../selectors';
 import { ROLE } from '../../constants/role';
+import { request } from '../../utils/request';
 
 const authFormSchema = yup.object().shape({
     login: yup
@@ -60,13 +60,13 @@ const AutorizationContainer = ({ className }) => {
     useResetForm(reset);
 
     const onSubmit = ({ login, password }) => {
-        server.authorize(login, password).then(({ error, res }) => {
+        request('/api/login', 'POST', { login, password }).then(({ error, user }) => {
             if (error) {
                 setServerError(`Ошибка запроса: ${error}`);
                 return;
             }
-            dispatch(setUser(res));
-            sessionStorage.setItem('userData', JSON.stringify(res));
+            dispatch(setUser(user));
+            sessionStorage.setItem('userData', JSON.stringify(user));
         });
     };
 

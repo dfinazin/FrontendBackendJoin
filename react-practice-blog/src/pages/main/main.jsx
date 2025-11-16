@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useServerRequest } from '../../hooks';
 import { PostCard, Pagination, Search } from './components';
 import { PAGINATION_LIMIT } from '../../constants';
-import { debounce, getLastPageFromLinks } from './utils';
+import { debounce } from './utils';
 import styled from 'styled-components';
+import { request } from '../../utils/request';
 
 const MainContainer = ({ className }) => {
     const [posts, setPosts] = useState([]);
@@ -12,15 +12,14 @@ const MainContainer = ({ className }) => {
     const [shouldSearch, setShouldSearch] = useState(false);
     const [searchPhrase, setSearchPhrase] = useState('');
 
-    const requestServer = useServerRequest();
     useEffect(() => {
-        requestServer('fetchPosts', searchPhrase, page, PAGINATION_LIMIT).then(
-            ({ res: { posts, links } }) => {
-                setPosts(posts);
-                setLastPage(getLastPageFromLinks(links));
-            },
-        );
-    }, [requestServer, page, shouldSearch]);
+        request(
+            `/api/posts?search=${searchPhrase}&page=${page}&limit=${PAGINATION_LIMIT}`,
+        ).then(({ data: { posts, lastPage } }) => {
+            setPosts(posts);
+            setLastPage(lastPage);
+        });
+    }, [page, shouldSearch]);
 
     const startDelayedSearch = useMemo(() => debounce(setShouldSearch, 2000), []);
 
@@ -36,14 +35,14 @@ const MainContainer = ({ className }) => {
                 {posts.length > 0 ? (
                     <div className="post-list">
                         {posts.map(
-                            ({ id, title, imageUrl, publishedAt, commentsCount }) => (
+                            ({ id, title, imageUrl, publishedAt, comments }) => (
                                 <PostCard
                                     key={id}
                                     id={id}
                                     title={title}
                                     imageUrl={imageUrl}
                                     publishedAt={publishedAt}
-                                    commentsCount={commentsCount}
+                                    commentsCount={comments.length}
                                 />
                             ),
                         )}

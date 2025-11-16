@@ -1,11 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { Icon, Button } from '../../../../components';
-import {
-    selectUserRole,
-    selectUserLogin,
-    selectUserSession,
-} from '../../../../selectors';
+import { selectUserRole, selectUserLogin } from '../../../../selectors';
 import styled from 'styled-components';
 import { ROLE } from '../../../../constants/role';
 import { logout } from '../../../../actions';
@@ -27,10 +23,9 @@ const ControlPanelContainer = ({ className }) => {
     const dispatch = useDispatch();
     const roleId = useSelector(selectUserRole);
     const login = useSelector(selectUserLogin);
-    const session = useSelector(selectUserSession);
 
     const onLogout = () => {
-        dispatch(logout(session));
+        dispatch(logout());
         sessionStorage.removeItem('userData');
     };
 

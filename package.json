@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "startback": "cd backend-practice-blog && node app.js",
+    "startfront": "cd react-practice-blog && npm run dev"
+  }
+}
