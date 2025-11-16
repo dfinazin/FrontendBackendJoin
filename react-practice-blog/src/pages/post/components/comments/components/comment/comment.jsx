@@ -1,7 +1,6 @@
 import { PropTypes } from 'prop-types';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeCommentAsync } from '../../../../../../actions';
-import { useServerRequest } from '../../../../../../hooks';
 import { Icon } from '../../../../../../components';
 import { CLOSE_MODAL, openModal } from '../../../../../../actions';
 import styled from 'styled-components';
@@ -17,7 +16,6 @@ const CommentContainer = ({
     content,
 }) => {
     const dispatch = useDispatch();
-    const requestServer = useServerRequest();
     const userRole = useSelector(selectUserRole);
 
     const onCommentRemove = (id) => {
@@ -25,7 +23,7 @@ const CommentContainer = ({
             openModal({
                 text: 'Удалить комментарий?',
                 onConfirm: () => {
-                    dispatch(removeCommentAsync(requestServer, postId, id));
+                    dispatch(removeCommentAsync(postId, id));
                     dispatch(CLOSE_MODAL);
                 },
                 onCancel: () => dispatch(CLOSE_MODAL),

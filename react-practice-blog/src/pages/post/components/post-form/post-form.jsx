@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { useServerRequest } from '../../../../hooks';
 import { Icon, Input } from '../../../../components';
 import { SpecialPanel } from '../special-panel/special-panel';
 import { sanitizeContent } from './utils';
@@ -24,14 +23,12 @@ const PostFormContainer = ({
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const requestServer = useServerRequest();
 
     const onSave = () => {
         const newContent = sanitizeContent(contentRef.current.innerHTML);
 
         dispatch(
-            savePostAsync(requestServer, {
-                id,
+            savePostAsync(id, {
                 imageUrl: imageUrlValue,
                 title: titleValue,
                 content: newContent,
